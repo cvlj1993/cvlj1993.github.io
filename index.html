@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>栖木空间 · 设计施工一体化装修工作室</title>
+<meta name="description" content="专注住宅设计与施工，提供全案设计、旧房翻新、全屋智能一站式服务。">
+<style>
+  :root{
+    --primary:#2f4a3e;      /* 主色：墨绿 */
+    --accent:#c8a27a;       /* 点缀：木色 */
+    --bg:#f7f5f1;
+    --text:#2b2b2b;
+    --muted:#7a7a7a;
+    --card:#ffffff;
+    --radius:14px;
+    --max:1200px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);line-height:1.7}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .sec-title{text-align:center;margin-bottom:56px}
+  .sec-title small{color:var(--accent);letter-spacing:4px;font-size:13px}
+  .sec-title h2{font-size:34px;margin:6px 0 10px}
+  .sec-title p{color:var(--muted)}
+  .btn{display:inline-block;padding:12px 30px;border-radius:40px;background:var(--accent);color:#fff;font-weight:600;transition:.25s;border:none;cursor:pointer;font-size:15px}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,162,122,.4)}
+  .btn.ghost{background:transparent;border:1.5px solid #fff}
+
+  /* 图片占位 */
+  .ph{background:repeating-linear-gradient(45deg,#e7e3dc,#e7e3dc 12px,#efebe5 12px,#efebe5 24px);
+      border:2px dashed #c9c2b6;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;
+      color:#9a9286;font-size:14px;text-align:center;padding:10px}
+
+  /* 导航 */
+  header{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+  header.scrolled{background:rgba(255,255,255,.95);box-shadow:0 2px 16px rgba(0,0,0,.06);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{font-size:22px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+  .logo .ph{width:36px;height:36px;border-radius:8px;font-size:10px;padding:0}
+  header.scrolled .logo,header.scrolled .menu a{color:var(--text)}
+  .menu{display:flex;gap:32px;list-style:none}
+  .menu a{color:#fff;font-size:15px;transition:.2s}
+  .menu a:hover{color:var(--accent)}
+  .burger{display:none;background:none;border:none;font-size:26px;color:#fff;cursor:pointer}
+  header.scrolled .burger{color:var(--text)}
+
+  /* Hero */
+  .hero{height:100vh;min-height:600px;position:relative;display:flex;align-items:center;color:#fff;padding:0}
+  .hero .ph{position:absolute;inset:0;border-radius:0;border:none;font-size:16px;align-items:flex-end;padding-bottom:30px}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,35,28,.85),rgba(20,35,28,.3));z-index:1}
+  .hero .container{position:relative;z-index:2}
+  .hero h1{font-size:52px;line-height:1.3;margin-bottom:18px}
+  .hero h1 span{color:var(--accent)}
+  .hero p{font-size:18px;opacity:.9;max-width:560px;margin-bottom:36px}
+  .hero .btns{display:flex;gap:16px;flex-wrap:wrap}
+
+  /* 数据条 */
+  .stats{background:var(--primary);color:#fff;padding:48px 0}
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+  .stats b{font-size:40px;color:var(--accent);display:block}
+  .stats span{opacity:.8;font-size:14px}
+
+  /* 服务 */
+  .services .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--card);border-radius:var(--radius);padding:32px;transition:.3s;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.08)}
+  .card .icon{font-size:34px;margin-bottom:14px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px}
+  .card ul{margin-top:12px;padding-left:18px;font-size:14px;color:#555}
+  .promise{margin-top:40px;background:#fff;border-left:4px solid var(--accent);padding:20px 28px;border-radius:8px;display:flex;flex-wrap:wrap;gap:24px 48px;font-size:15px}
+
+  /* 案例 */
+  .cases{background:#fff}
+  .filters{display:flex;justify-content:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+  .filters button{padding:8px 22px;border-radius:30px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:14px;transition:.2s}
+  .filters button.active,.filters button:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .case{cursor:pointer;border-radius:var(--radius);overflow:hidden;background:var(--bg);transition:.3s}
+  .case:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.1)}
+  .case .ph{aspect-ratio:4/3;border-radius:0;border:none;border-bottom:2px dashed #c9c2b6}
+  .case .info{padding:18px 20px}
+  .case h4{font-size:17px;margin-bottom:6px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;padding:2px 10px;border-radius:20px;background:#ebe6dd;color:#6b5d4a}
+  .case.hide{display:none}
+
+  /* 弹窗 */
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:var(--radius);max-width:900px;width:100%;max-height:90vh;overflow:auto;padding:32px;position:relative}
+  .modal-close{position:absolute;top:14px;right:18px;font-size:28px;background:none;border:none;cursor:pointer;color:#999}
+  .modal-box .main-img{aspect-ratio:16/9;margin:18px 0}
+  .modal-box .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+  .modal-box .thumbs .ph{aspect-ratio:1;font-size:12px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:var(--bg);padding:16px;border-radius:10px;margin-bottom:18px;font-size:14px}
+  .meta b{display:block;color:var(--primary)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  .ba .ph{aspect-ratio:4/3}
+
+  /* 全屋智能 */
+  .smart{background:linear-gradient(160deg,#1f2f28,#2f4a3e);color:#fff}
+  .smart .sec-title p{color:rgba(255,255,255,.7)}
+  .smart-top{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-bottom:64px}
+  .smart-top .ph{aspect-ratio:4/3;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6)}
+  .smart-top h3{font-size:26px;margin-bottom:14px}
+  .smart-top p{opacity:.8;margin-bottom:16px}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+  .compare div{background:rgba(255,255,255,.08);padding:14px;border-radius:10px}
+  .compare b{color:var(--accent)}
+  .scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:64px}
+  .scene{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:26px;transition:.3s}
+  .scene:hover{background:rgba(255,255,255,.12)}
+  .scene .icon{font-size:30px}
+  .scene h4{margin:10px 0 6px;font-size:18px}
+  .scene p{font-size:14px;opacity:.75}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .plan{background:#fff;color:var(--text);border-radius:var(--radius);padding:32px;text-align:center;position:relative}
+  .plan.hot{transform:scale(1.04);border:2px solid var(--accent)}
+  .plan.hot::before{content:"推荐";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:12px;padding:2px 14px;border-radius:20px}
+  .plan h4{font-size:20px}
+  .plan .price{font-size:30px;color:var(--primary);font-weight:700;margin:10px 0}
+  .plan .price small{font-size:14px;color:var(--muted);font-weight:400}
+  .plan ul{list-style:none;text-align:left;font-size:14px;margin:18px 0 24px}
+  .plan li{padding:7px 0;border-bottom:1px dashed #eee}
+  .plan li::before{content:"✓ ";color:var(--accent);font-weight:700}
+  .brands{display:flex;justify-content:center;gap:20px;margin-top:56px;flex-wrap:wrap}
+  .brands .ph{width:140px;height:56px;background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.25);color:rgba(255,255,255,.6);font-size:12px}
+
+  /* 流程 */
+  .steps{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;position:relative}
+  .steps::before{content:"";position:absolute;top:28px;left:7%;right:7%;height:2px;background:#ddd5c8}
+  .step{text-align:center;position:relative}
+  .step .num{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-weight:700;font-size:18px;border:4px solid var(--bg)}
+  .step h4{font-size:16px}
+  .step p{font-size:13px;color:var(--muted)}
+
+  /* 团队 & 评价 */
+  .about{background:#fff}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-bottom:72px}
+  .about-grid .ph{aspect-ratio:4/3}
+  .team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:72px}
+  .member{text-align:center}
+  .member .ph{aspect-ratio:1;border-radius:50%;margin-bottom:12px;font-size:12px}
+  .member span{font-size:13px;color:var(--muted)}
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review{background:var(--bg);padding:28px;border-radius:var(--radius)}
+  .review p{font-size:15px;margin-bottom:16px}
+  .review .who{font-size:13px;color:var(--muted)}
+  .stars{color:var(--accent);margin-bottom:8px}
+
+  /* 联系 */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:48px}
+  .contact-info .item{display:flex;gap:14px;margin-bottom:22px}
+  .contact-info .item .icon{font-size:22px}
+  .qr{display:flex;gap:16px;margin-top:20px}
+  .qr .ph{width:120px;height:120px;font-size:12px}
+  form{background:#fff;padding:36px;border-radius:var(--radius);box-shadow:0 4px 20px rgba(0,0,0,.05)}
+  form h3{margin-bottom:20px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid #e0dbd2;border-radius:8px;font-size:14px;margin-bottom:14px;font-family:inherit;background:#fcfbf9}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  form .btn{width:100%}
+  .map{margin-top:24px;height:200px}
+
+  footer{background:#1c2a24;color:rgba(255,255,255,.6);padding:40px 0;text-align:center;font-size:13px}
+  footer a{color:rgba(255,255,255,.8)}
+
+  /* 悬浮咨询 */
+  .float-cta{position:fixed;right:20px;bottom:24px;z-index:90;background:var(--accent);color:#fff;border-radius:40px;padding:12px 22px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-weight:600}
+
+  /* 响应式 */
+  @media(max-width:960px){
+    .services .grid,.case-grid,.scenes,.plans,.reviews{grid-template-columns:1fr 1fr}
+    .smart-top,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(4,1fr);row-gap:28px}.steps::before{display:none}
+    .team{grid-template-columns:repeat(2,1fr)}
+    .plan.hot{transform:none}
+  }
+  @media(max-width:640px){
+    section{padding:64px 0}
+    .hero h1{font-size:34px}
+    .sec-title h2{font-size:26px}
+    .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:10px 0;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+    .menu.open{display:flex}
+    .menu a{color:var(--text)!important;display:block;padding:12px 24px}
+    .burger{display:block}
+    .services .grid,.case-grid,.scenes,.plans,.reviews,.row,.ba{grid-template-columns:1fr}
+    .stats .grid{grid-template-columns:1fr 1fr;row-gap:24px}
+    .meta{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航 -->
+<header id="header">
+  <div class="container nav">
+    <a href="#" class="logo"><div class="ph">LOGO</div>栖木空间</a>
+    <ul class="menu" id="menu">
+      <li><a href="#services">服务范围</a></li>
+      <li><a href="#cases">案例作品</a></li>
+      <li><a href="#smart">全屋智能</a></li>
+      <li><a href="#process">服务流程</a></li>
+      <li><a href="#about">关于我们</a></li>
+      <li><a href="#contact">预约量房</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="菜单">☰</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="ph">【首页大图】最具代表性的案例客厅实景，1920×1080，横图</div>
+  <div class="container">
+    <h1>把理想的家<br><span>认真地造出来</span></h1>
+    <p>设计施工一体化 · 自有施工团队 · 全屋智能前装<br>从毛坯到入住，一个团队负责到底。</p>
+    <div class="btns">
+      <a href="#contact" class="btn">免费预约量房</a>
+      <a href="#cases" class="btn ghost">看看我们的作品</a>
+    </div>
+  </div>
+</section>
+
+<!-- 数据条 -->
+<div class="stats">
+  <div class="container grid">
+    <div><b>10<small>年</small></b><span>深耕本地家装</span></div>
+    <div><b>300+</b><span>完工交付家庭</span></div>
+    <div><b>98%</b><span>业主满意度</span></div>
+    <div><b>10<small>年</small></b><span>水电质保</span></div>
+  </div>
+</div>
+
+<!-- 服务范围 -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-title"><small>SERVICES</small><h2>我们能为你做什么</h2><p>从一张白纸到拎包入住，按需选择服务</p></div>
+    <div class="grid">
+      <div class="card"><div class="icon">📐</div><h3>全案设计</h3><p>量房、平面规划、效果图、施工图、主材选型一站搞定。</p>
+        <ul><li>原始结构测绘</li><li>3套平面方案比选</li><li>全景效果图</li></ul></div>
+      <div class="card"><div class="icon">🔨</div><h3>整装施工</h3><p>自有工人，不转包，工地实时直播进度。</p>
+        <ul><li>水电 / 泥木 / 油漆</li><li>节点验收 7 次</li><li>工地日报推送</li></ul></div>
+      <div class="card"><div class="icon">🏚️</div><h3>旧房翻新</h3><p>老房改造、局部翻新、厨卫焕新，带住改造方案可选。</p>
+        <ul><li>老旧水电改造</li><li>墙面地面翻新</li><li>收纳空间优化</li></ul></div>
+      <div class="card"><div class="icon">🛋️</div><h3>软装搭配</h3><p>家具、灯具、窗帘、饰品统一搭配，风格一致不踩雷。</p>
+        <ul><li>软装方案册</li><li>代采购与摆场</li></ul></div>
+      <div class="card"><div class="icon">💡</div><h3>全屋智能</h3><p>装修阶段预埋布线，灯光、窗帘、安防、环境一体联动。</p>
+        <ul><li>方案设计与布线</li><li>设备安装调试</li><li>场景定制</li></ul></div>
+      <div class="card"><div class="icon">🛠️</div><h3>售后维保</h3><p>竣工不是结束，定期回访，问题 48 小时内响应。</p>
+        <ul><li>质保期免费维修</li><li>年度回访检查</li></ul></div>
+    </div>
+    <div class="promise">
+      <span>✅ 报价透明，签约后不增项</span>
+      <span>✅ 环保材料，验收可检测</span>
+      <span>✅ 延期按日赔付</span>
+      <span>✅ 分阶段付款</span>
+    </div>
+  </div>
+</section>
+
+<!-- 案例 -->
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="sec-title"><small>PORTFOLIO</small><h2>真实案例</h2><p>每一套都是实景拍摄，点击查看详情</p></div>
+    <div class="filters" id="filters">
+      <button class="active" data-f="all">全部</button>
+      <button data-f="modern">现代简约</button>
+      <button data-f="wood">原木 / 日式</button>
+      <button data-f="cream">奶油风</button>
+      <button data-f="chinese">新中式</button>
+      <button data-f="renew">旧房翻新</button>
+    </div>
+    <div class="case-grid" id="caseGrid"></div>
+  </div>
+</section>
+
+<!-- 案例弹窗 -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">×</button>
+    <h3 id="mTitle"></h3>
+    <div class="tags" id="mTags" style="margin-top:8px"></div>
+    <div class="ph main-img">【主图】案例实景大图 16:9</div>
+    <div class="thumbs">
+      <div class="ph">客厅</div><div class="ph">餐厨</div><div class="ph">主卧</div><div class="ph">卫浴</div>
+    </div>
+    <div class="meta" id="mMeta"></div>
+    <h4>业主需求</h4><p id="mNeed" style="color:#555;margin-bottom:14px"></p>
+    <h4>设计亮点</h4><ul id="mHL" style="padding-left:20px;color:#555;margin-bottom:10px"></ul>
+    <h4>改造前后</h4>
+    <div class="ba"><div class="ph">改造前</div><div class="ph">改造后</div></div>
+    <div class="ph" style="aspect-ratio:16/7">【平面布置图】</div>
+  </div>
+</div>
+
+<!-- 全屋智能 -->
+<section class="smart" id="smart">
+  <div class="container">
+    <div class="sec-title"><small style="color:var(--accent)">SMART HOME</small><h2>全屋智能，让家懂你</h2><p>装修时一步到位，比入住后再改省心又省钱</p></div>
+
+    <div class="smart-top">
+      <div class="ph">【系统示意图 / 演示视频】<br>网关—灯光—窗帘—安防—环境 联动关系图</div>
+      <div>
+        <h3>为什么要在装修阶段做？</h3>
+        <p>智能开关需要零火线、智能窗帘需要预留电源和窗帘盒尺寸、中控屏需要预埋底盒……这些都要在水电阶段确定，一旦封墙再改，代价极高。</p>
+        <div class="compare">
+          <div><b>前装（推荐）</b><br>布线隐藏、稳定性高<br>整体美观、可扩展</div>
+          <div><b>后装</b><br>依赖无线、电池设备多<br>部分功能受限</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scenes">
+      <div class="scene"><div class="icon">🏠</div><h4>回家 / 离家模式</h4><p>开门自动亮灯、开窗帘、启动空调；离家一键关闭全屋电器并布防。</p></div>
+      <div class="scene"><div class="icon">💡</div><h4>智能照明</h4><p>无主灯设计 + 调光调色，观影、阅读、会客一键切换氛围。</p></div>
+      <div class="scene"><div class="icon">🪟</div><h4>电动窗帘</h4><p>清晨按时缓缓打开，日落自动关闭，支持语音控制。</p></div>
+      <div class="scene"><div class="icon">🔒</div><h4>安防守护</h4><p>智能门锁、门窗传感器、摄像头，异常即时推送到手机。</p></div>
+      <div class="scene"><div class="icon">🌡️</div><h4>环境管理</h4><p>温湿度、PM2.5 联动空调新风，地暖按作息自动运行。</p></div>
+      <div class="scene"><div class="icon">👴</div><h4>适老 & 儿童</h4><p>夜起感应灯、跌倒检测、燃气泄漏报警，照顾家里的老人孩子。</p></div>
+    </div>
+
+    <div class="plans">
+      <div class="plan"><h4>基础版</h4><div class="price">¥ X,XXX<small> 起</small></div><p style="color:#888;font-size:13px">适合预算有限、先体验</p>
+        <ul><li>智能门锁</li><li>客厅灯光控制</li><li>客厅电动窗帘</li><li>语音音箱中控</li></ul><a href="#contact" class="btn" style="width:100%">咨询方案</a></div>
+      <div class="plan hot"><h4>进阶版</h4><div class="price">¥ XX,XXX<small> 起</small></div><p style="color:#888;font-size:13px">大多数家庭的选择</p>
+        <ul><li>全屋智能开关</li><li>全屋电动窗帘</li><li>门窗 + 人体传感</li><li>场景面板 / 中控屏</li><li>空调新风联动</li></ul><a href="#contact" class="btn" style="width:100%">咨询方案</a></div>
+      <div class="plan"><h4>旗舰版</h4><div class="price">¥ XX,XXX<small> 起</small></div><p style="color:#888;font-size:13px">追求极致体验</p>
+        <ul><li>进阶版全部内容</li><li>无主灯调光调色</li><li>全屋安防监控</li><li>影音系统</li><li>定制化场景编程</li></ul><a href="#contact" class="btn" style="width:100%">咨询方案</a></div>
+    </div>
+
+    <div class="brands">
+      <div class="ph">合作品牌 LOGO</div><div class="ph">合作品牌 LOGO</div><div class="ph">合作品牌 LOGO</div><div class="ph">合作品牌 LOGO</div>
+    </div>
+  </div>
+</section>
+
+<!-- 流程 -->
+<section id="process">
+  <div class="container">
+    <div class="sec-title"><small>PROCESS</small><h2>服务流程</h2><p>每一步都清清楚楚</p></div>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>需求沟通</h4><p>电话/到店</p></div>
+      <div class="step"><div class="num">2</div><h4>免费量房</h4><p>1–3 天</p></div>
+      <div class="step"><div class="num">3</div><h4>方案设计</h4><p>7–15 天</p></div>
+      <div class="step"><div class="num">4</div><h4>报价签约</h4><p>明细透明</p></div>
+      <div class="step"><div class="num">5</div><h4>施工管理</h4><p>60–100 天</p></div>
+      <div class="step"><div class="num">6</div><h4>竣工验收</h4><p>业主签字</p></div>
+      <div class="step"><div class="num">7</div><h4>售后维保</h4><p>长期服务</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 关于 -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="ph">【工作室环境 / 团队合影】</div>
+      <div>
+        <div class="sec-title" style="text-align:left;margin-bottom:20px"><small>ABOUT US</small><h2>小而专注的工作室</h2></div>
+        <p style="color:#555;margin-bottom:14px">【在这里写工作室故事：何时成立、创始人背景、为什么做这件事、坚持的理念。建议 150–250 字。】</p>
+        <p style="color:#555">我们不追求规模，每年只接有限的项目，确保每一个家都由主创设计师全程跟进。</p>
+      </div>
+    </div>
+
+    <div class="team">
+      <div class="member"><div class="ph">照片</div><h4>姓名</h4><span>主创设计师 · 12年</span></div>
+      <div class="member"><div class="ph">照片</div><h4>姓名</h4><span>设计师 · 擅长原木风</span></div>
+      <div class="member"><div class="ph">照片</div><h4>姓名</h4><span>项目经理 · 15年</span></div>
+      <div class="member"><div class="ph">照片</div><h4>姓名</h4><span>智能家居工程师</span></div>
+    </div>
+
+    <div class="sec-title"><small>REVIEWS</small><h2>业主怎么说</h2></div>
+    <div class="reviews">
+      <div class="review"><div class="stars">★★★★★</div><p>"【业主评价原话】工期比合同提前了一周，细节处理得很用心。"</p><div class="who">— 王女士 · 某某小区 · 128㎡</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"【业主评价原话】老房子改完完全认不出来，收纳空间多了一倍。"</p><div class="who">— 李先生 · 某某小区 · 89㎡</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>"【业主评价原话】智能家居真香，回家一句话全屋灯就开了。"</p><div class="who">— 陈先生 · 某某小区 · 145㎡</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 联系 -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-title"><small>CONTACT</small><h2>预约免费量房</h2><p>留下信息，我们将在 24 小时内联系你</p></div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="item"><span class="icon">📞</span><div><b>电话</b><br>138-XXXX-XXXX</div></div>
+        <div class="item"><span class="icon">📍</span><div><b>地址</b><br>XX市XX区XX路XX号</div></div>
+        <div class="item"><span class="icon">🕘</span><div><b>营业时间</b><br>周一至周日 9:00–19:00</div></div>
+        <div class="qr"><div class="ph">微信二维码</div><div class="ph">小红书 / 抖音</div></div>
+        <div class="ph map">【地图嵌入】</div>
+      </div>
+      <form id="form">
+        <h3>填写需求</h3>
+        <div class="row"><input required placeholder="您的称呼 *"><input required type="tel" placeholder="联系电话 *"></div>
+        <div class="row"><input placeholder="小区名称"><input type="number" placeholder="房屋面积（㎡）"></div>
+        <div class="row">
+          <select><option value="">房屋类型</option><option>新房毛坯</option><option>旧房翻新</option><option>局部改造</option></select>
+          <select><option value="">预算范围</option><option>10万以下</option><option>10–20万</option><option>20–40万</option><option>40万以上</option></select>
+        </div>
+        <label style="font-size:14px;display:flex;gap:8px;align-items:center;margin-bottom:14px"><input type="checkbox" style="width:auto;margin:0"> 我对全屋智能感兴趣</label>
+        <textarea rows="3" placeholder="其他需求（风格偏好、家庭成员、入住时间等）"></textarea>
+        <button class="btn" type="submit">提交预约</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 栖木空间装修工作室 · <a href="https://beian.miit.gov.cn" target="_blank">X ICP备XXXXXXXX号</a>
+  </div>
+</footer>
+
+<a href="#contact" class="float-cta">💬 免费咨询</a>
+
+<script>
+// ===== 案例数据：后续只需改这里 =====
+const cases = [
+  {title:"滨江·某某府", type:"modern", style:"现代简约", area:"128㎡", layout:"三室两厅", budget:"25–30万", period:"90天",
+   need:"三口之家，男主人居家办公，需要独立书房和大量收纳。", hl:["拆除非承重墙，打造开放式厨房","阳台改书房，采光提升","全屋定制收纳系统"]},
+  {title:"城西·某某苑", type:"wood", style:"原木日式", area:"96㎡", layout:"两室两厅", budget:"18–22万", period:"75天",
+   need:"年轻夫妻，喜欢自然、安静的居住氛围。", hl:["榻榻米多功能房","原木格栅隔断","无主灯照明设计"]},
+  {title:"高新·某某湾", type:"cream", style:"奶油风", area:"142㎡", layout:"四室两厅", budget:"35–40万", period:"100天",
+   need:"二孩家庭，需要安全、耐脏、好打理。", hl:["圆角收边儿童友好","进阶版全屋智能","大容量玄关柜"]},
+  {title:"老城·某某里", type:"renew", style:"旧房翻新", area:"68㎡", layout:"两室一厅", budget:"12–15万", period:"60天",
+   need:"30年老房，给父母改造，重点是安全和便利。", hl:["全屋水电重做","卫生间适老化改造","夜起感应灯带"]},
+  {title:"湖畔·某某园", type:"chinese", style:"新中式", area:"180㎡", layout:"四室两厅", budget:"50万+", period:"120天",
+   need:"喜欢东方韵味，又不想太厚重。", hl:["茶室+书房一体设计","木作与石材结合","旗舰版智能场景"]},
+  {title:"东区·某某城", type:"modern", style:"现代简约", area:"110㎡", layout:"三室两厅", budget:"22–26万", period:"85天",
+   need:"喜欢极简风格，追求干净利落。", hl:["隐形门设计","悬浮柜体","客厅投影影院"]},
+];
+
+const grid = document.getElementById('caseGrid');
+grid.innerHTML = cases.map((c,i)=>`
+  <div class="case" data-type="${c.type}" data-i="${i}">
+    <div class="ph">【案例封面】${c.style} · 4:3</div>
+    <div class="info"><h4>${c.title}</h4>
+      <div class="tags"><span class="tag">${c.style}</span><span class="tag">${c.area}</span><span class="tag">${c.budget}</span></div>
+    </div>
+  </div>`).join('');
+
+// 筛选
+document.getElementById('filters').addEventListener('click',e=>{
+  if(e.target.tagName!=='BUTTON')return;
+  document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('active'));
+  e.target.classList.add('active');
+  const f=e.target.dataset.f;
+  document.querySelectorAll('.case').forEach(el=>el.classList.toggle('hide', f!=='all' && el.dataset.type!==f));
+});
+
+// 弹窗
+const modal=document.getElementById('modal');
+grid.addEventListener('click',e=>{
+  const card=e.target.closest('.case'); if(!card)return;
+  const c=cases[card.dataset.i];
+  mTitle.textContent=c.title;
+  mTags.innerHTML=`<span class="tag">${c.style}</span><span class="tag">${c.layout}</span>`;
+  mMeta.innerHTML=`<div><b>面积</b>${c.area}</div><div><b>户型</b>${c.layout}</div><div><b>预算</b>${c.budget}</div><div><b>工期</b>${c.period}</div>`;
+  mNeed.textContent=c.need;
+  mHL.innerHTML=c.hl.map(h=>`<li>${h}</li>`).join('');
+  modal.classList.add('open'); document.body.style.overflow='hidden';
+});
+const closeModal=()=>{modal.classList.remove('open');document.body.style.overflow='';};
+modalClose.onclick=closeModal;
+modal.onclick=e=>{if(e.target===modal)closeModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+// 导航滚动效果 & 移动端菜单
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>60));
+burger.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// 表单（演示）
+form.onsubmit=e=>{e.preventDefault();alert('提交成功！我们会在 24 小时内联系您。');form.reset();};
+</script>
+</body>
+</html>
